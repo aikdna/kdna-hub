@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://kdnahub.com/schema/registry-entry.schema.json",
   "title": "KDNA Hub Registry Entry (v1)",
-  "description": "Schema for an open .kdna judgment asset submission in KDNA Hub. Enforces K22 non-endorsement boundaries, K05 dual-layer provenance for curated references, immutable HTTPS download coordinates, <= 16 MiB size cap, and day-1 compliance takedown fields.",
+  "description": "Schema for an open .kdna judgment asset submission in KDNA Hub. Enforces non-endorsement boundaries, dual-layer provenance for curated references, immutable HTTPS download coordinates, <= 16 MiB size cap, and day-1 compliance takedown fields.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -76,12 +76,12 @@
     "category": {
       "type": "string",
       "enum": ["personal-taste", "engineering-fde", "curated-reference"],
-      "description": "Peer taxonomy: personal-taste (individual choices, craft & taste), engineering-fde (team standards & FDE delivery), curated-reference (structured distillation of public works with K05 dual-layer provenance)."
+      "description": "Peer taxonomy: personal-taste (individual choices, craft & taste), engineering-fde (team standards & FDE delivery), curated-reference (structured distillation of public works with dual-layer provenance)."
     },
     "trust_tier": {
       "type": "string",
       "enum": ["official", "structure-verified", "benchmarked"],
-      "description": "K22 boundary: 'structure-verified' verifies container integrity and closure lint only—never official stance endorsement. 'benchmarked' requires an RL-09 integrity-checked evaluation suite."
+      "description": "Non-endorsement boundary: 'structure-verified' verifies container integrity and closure lint only—never official stance endorsement. 'benchmarked' requires an oracle-leak-free benchmark integrity verification suite."
     },
     "author": {
       "type": "object",
@@ -151,7 +151,7 @@
     },
     "provenance_sources": {
       "type": "array",
-      "description": "K05 dual-layer provenance: required when category is 'curated-reference' to separate original public materials from curator judgment.",
+      "description": "Dual-layer provenance: required when category is 'curated-reference' to separate original public materials from curator judgment.",
       "items": {
         "type": "object",
         "additionalProperties": false,

@@ -173,7 +173,7 @@ test("SHA-256 mismatch aborts BEFORE kdna-cli is ever invoked (security parity)"
   assert.equal(cliCalled, false);
 });
 
-test("enforces compliance takedown, K05 curated provenance, and K22 anti-endorsement rules", () => {
+test("enforces compliance takedown, dual-layer provenance, and non-endorsement boundary rules", () => {
   const revokedNoNote = loadGenesis("kdna-whitepaper");
   revokedNoNote.status = "revoked";
   revokedNoNote.takedown_note = null;
@@ -188,9 +188,9 @@ test("enforces compliance takedown, K05 curated provenance, and K22 anti-endorse
   curatedMissingProv.category = "curated-reference";
   assert.ok(validateEntryMetadata(curatedMissingProv).some((e) => /provenance_sources/i.test(e)));
 
-  const k22Violation = loadGenesis("kdna-whitepaper");
-  k22Violation.summary.en = "This system is Certified by AIKDNA as the one true answer.";
-  assert.ok(validateEntryMetadata(k22Violation).some((e) => /K22/i.test(e)));
+  const endorsementViolation = loadGenesis("kdna-whitepaper");
+  endorsementViolation.summary.en = "This system is Certified by AIKDNA as the one true answer.";
+  assert.ok(validateEntryMetadata(endorsementViolation).some((e) => /Non-endorsement/i.test(e)));
 });
 
 test("all registry manifests pass strict metadata & path validation (including external author namespaces)", () => {

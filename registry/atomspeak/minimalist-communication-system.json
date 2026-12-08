@@ -3,7 +3,7 @@
   "owner": "atomspeak",
   "slug": "minimalist-communication-system",
   "asset_id": "asset:minimalist-communication-system",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "status": "active",
   "release_state": "live",
   "takedown_note": null,
@@ -16,7 +16,7 @@
     "url": "https://atomspeak.github.io/"
   },
   "repository_url": "https://github.com/Atomspeak/atomspeak-kdna",
-  "release_url": "https://github.com/Atomspeak/atomspeak-kdna/releases/tag/v1.0.4",
+  "release_url": "https://github.com/Atomspeak/atomspeak-kdna/releases/tag/v1.0.5",
   "title": {
     "en": "Minimalist Communication Judgment System",
     "zh": "极简沟通判断系统"
@@ -40,17 +40,17 @@
   "editions": [
     {
       "lang": "en",
-      "filename": "minimalist-communication-system-1.0.4.en.kdna",
-      "url": "https://github.com/Atomspeak/atomspeak-kdna/releases/download/v1.0.4/minimalist-communication-system-1.0.4.en.kdna",
-      "sha256": "959b943ee8dcacf89ec2aa82a40c3145c79b085bdeb010c25f814ecdd4137f7e",
-      "size_bytes": 3547988
+      "filename": "minimalist-communication-system-1.0.5.en.kdna",
+      "url": "https://github.com/Atomspeak/atomspeak-kdna/releases/download/v1.0.5/minimalist-communication-system-1.0.5.en.kdna",
+      "sha256": "e1ccb740fdf896f391cec7692b031a5c52127e500966288a30c6cd67dd477b8d",
+      "size_bytes": 3635265
     },
     {
       "lang": "zh-CN",
-      "filename": "minimalist-communication-system-1.0.4.zh-CN.kdna",
-      "url": "https://github.com/Atomspeak/atomspeak-kdna/releases/download/v1.0.4/minimalist-communication-system-1.0.4.zh-CN.kdna",
-      "sha256": "33d91b45d22977a6235db106edfad98d9899ec7462305f06c6b94c6b2a58878c",
-      "size_bytes": 3509712
+      "filename": "minimalist-communication-system-1.0.5.zh-CN.kdna",
+      "url": "https://github.com/Atomspeak/atomspeak-kdna/releases/download/v1.0.5/minimalist-communication-system-1.0.5.zh-CN.kdna",
+      "sha256": "1cba8163b82617ff3e83381c415391b872c28eb2b7b2d33419ad080c10534443",
+      "size_bytes": 3592793
     }
   ],
   "verified_metrics": {
@@ -63,6 +63,6 @@
     "system_warning_count": 0,
     "craft_advisory_count": 0,
     "cli_version": "0.47.7",
-    "verified_at": "2026-12-08T01:44:00Z"
+    "verified_at": "2026-12-08T03:39:00Z"
   }
 }

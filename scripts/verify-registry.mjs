@@ -3,7 +3,7 @@
  * Fail-closed registry entry verifier for KDNA Hub (kdnahub.com / aikdna/kdna-hub).
  *
  * Hard security invariants (enforced identically on online AND offline paths):
- * 1. Strict JSON schema & policy validation (status, takedown_note, SPDX license, K05 provenance, K22 non-endorsement).
+ * 1. Strict JSON schema & policy validation (status, takedown_note, SPDX license, dual-layer provenance, non-endorsement boundary).
  * 2. Strict HTTPS allowlist on submitted URLs:
  *      github.com | objects.githubusercontent.com | raw.githubusercontent.com | dl.aikdna.com
  *    (Manual redirect handling allows release-assets.githubusercontent.com for GitHub Release 302s only;
@@ -193,7 +193,7 @@ export function validateEntryMetadata(entry, filePath = null) {
   }
   if (entry.category === "curated-reference") {
     if (!Array.isArray(entry.provenance_sources) || entry.provenance_sources.length === 0) {
-      errors.push(`Category "curated-reference" requires non-empty provenance_sources (K05 dual-layer provenance)`);
+      errors.push(`Category "curated-reference" requires non-empty provenance_sources (dual-layer provenance)`);
     }
   }
   if (!["official", "structure-verified", "benchmarked"].includes(entry.trust_tier)) {
@@ -201,7 +201,7 @@ export function validateEntryMetadata(entry, filePath = null) {
   }
   if (entry.trust_tier === "benchmarked") {
     if (!entry.benchmark || entry.benchmark.integrity_checked !== true) {
-      errors.push(`trust_tier "benchmarked" requires benchmark.integrity_checked === true (RL-09)`);
+      errors.push(`trust_tier "benchmarked" requires benchmark.integrity_checked === true (benchmark integrity verification)`);
     }
   }
   if (!entry.author || !entry.author.name || !entry.author.github) {
@@ -215,10 +215,10 @@ export function validateEntryMetadata(entry, filePath = null) {
       errors.push(`${field}.en and ${field}.zh are required`);
     }
   }
-  // K22 anti-endorsement check on public text fields
+  // Non-endorsement and brand naming policy check on public text fields
   const textBlob = `${entry.title?.en || ""} ${entry.summary?.en || ""}`;
   if (/\bcertified by aikdna\b|\bofficially endorsed\b|\bKDNA ID\b/i.test(textBlob)) {
-    errors.push(`K22/RL-11 violation: prohibited endorsement or retired KDNA ID phrasing detected`);
+    errors.push(`Non-endorsement / brand naming policy violation: prohibited endorsement or retired brand phrasing detected`);
   }
   if (!Array.isArray(entry.tags) || entry.tags.length < 1 || entry.tags.length > 8) {
     errors.push(`tags must have 1..8 items`);
