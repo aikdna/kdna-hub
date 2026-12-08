@@ -1,0 +1,71 @@
+{
+  "schema_version": "kdna.hub.entry/1",
+  "owner": "aikdna",
+  "slug": "code-review-system",
+  "asset_id": "asset:code-review-system",
+  "version": "1.0.2",
+  "status": "active",
+  "release_state": "live",
+  "takedown_note": null,
+  "license": "Apache-2.0",
+  "category": "engineering-fde",
+  "trust_tier": "benchmarked",
+  "author": {
+    "name": "AIKDNA Official Exemplars",
+    "github": "aikdna",
+    "url": "https://aikdna.com/en/explore/systems"
+  },
+  "repository_url": "https://github.com/aikdna/kdna-assets",
+  "release_url": "https://github.com/aikdna/kdna-assets/releases/tag/kdna-code-review-system-1.0.2",
+  "title": {
+    "en": "The \"Code Review\" Judgment System",
+    "zh": "「代码审查」判断系统"
+  },
+  "summary": {
+    "en": "22 engineering review judgments balancing severity triage, concurrency/idempotency/authz redlines, zero-downtime compatibility, test authenticity, and emergency hotfix channels without nitpick paralysis.",
+    "zh": "22 条工程代码审查判断：在分级裁定、并发幂等与越权安全红线、平滑演进兼容、测试真伪及紧急止血例外之间拿准分寸，防止过度吹毛求疵卡死交付。"
+  },
+  "highest_question": {
+    "en": "When a pull request can compile cleanly and pass every unit test while still harboring fatal concurrency, authorization, or rollout bugs—yet perfectionist nitpicking can paralyze normal delivery and emergency recovery—how do you systematically review a code change to verify it truly holds, preserves safety and rollback floors, and balances rigor with velocity?",
+    "zh": "当表面编译通过、单测全绿的 PR 依然可能潜藏致命并发/越权/回滚漏洞，而过度吹毛求疵又会卡死正常交付与紧急救火时，如何系统化地审查一次代码变更，确保它真正修好了问题、守住了安全与演进底线，且在常规迭代与紧急止血之间拿准分寸？"
+  },
+  "tags": ["code-review", "security", "concurrency", "engineering", "bilingual", "benchmarked"],
+  "benchmark": {
+    "url": "https://aikdna.com/en/explore/systems",
+    "summary_en": "96-observation 4-arm blind benchmark (G1+G2+G4): 77.8% bare model / 66.7% flat checklist -> 94.4% with .kdna selective closure, with -84.0% Step-3 context vs Arm D.",
+    "summary_zh": "96 次观察四臂盲评（G1+G2+G4）：裸模型 77.8% / 平铺清单 66.7% → 挂载 .kdna 闭合按需读取达 94.4%，且 Step-3 上下文较 Arm D 减少 84.0%。",
+    "observation_count": 96,
+    "cli_version": "0.45.2",
+    "integrity_checked": true
+  },
+  "editions": [
+    {
+      "lang": "en",
+      "filename": "kdna-code-review-system-1.0.2.en.kdna",
+      "url": "https://dl.aikdna.com/exemplars/code-review-system/1.0.2/kdna-code-review-system-1.0.2.en.kdna",
+      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-code-review-system-1.0.2/kdna-code-review-system-1.0.2.en.kdna",
+      "sha256": "ff79176284dba1d3723ed6f366f648cfe22d9e0d40a5799b2860740334517316",
+      "size_bytes": 2496726
+    },
+    {
+      "lang": "zh-CN",
+      "filename": "kdna-code-review-system-1.0.2.zh-CN.kdna",
+      "url": "https://dl.aikdna.com/exemplars/code-review-system/1.0.2/kdna-code-review-system-1.0.2.zh-CN.kdna",
+      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-code-review-system-1.0.2/kdna-code-review-system-1.0.2.zh-CN.kdna",
+      "sha256": "5e58f86d65b1878d7a8470588f9fab5d3e76422c37f4964a95e23e5d9ea7353c",
+      "size_bytes": 2517607
+    }
+  ],
+  "verified_metrics": {
+    "container_version": "0.6.0",
+    "judgment_count": 22,
+    "max_closure_judgment_count": 3,
+    "max_catalog_ratio": 0.1364,
+    "closure_status": "clean",
+    "error_count": 0,
+    "system_warning_count": 0,
+    "craft_advisory_count": 1,
+    "cli_version": "0.47.7",
+    "verified_at": "2026-12-08T00:00:00Z"
+  }
+}

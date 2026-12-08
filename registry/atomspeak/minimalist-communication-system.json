@@ -1,0 +1,68 @@
+{
+  "schema_version": "kdna.hub.entry/1",
+  "owner": "atomspeak",
+  "slug": "minimalist-communication-system",
+  "asset_id": "asset:minimalist-communication-system",
+  "version": "1.0.4",
+  "status": "active",
+  "release_state": "live",
+  "takedown_note": null,
+  "license": "CC-BY-NC-SA-4.0",
+  "category": "personal-taste",
+  "trust_tier": "structure-verified",
+  "author": {
+    "name": "Zhang Ling (张零)",
+    "github": "Atomspeak",
+    "url": "https://atomspeak.github.io/"
+  },
+  "repository_url": "https://github.com/Atomspeak/atomspeak-kdna",
+  "release_url": "https://github.com/Atomspeak/atomspeak-kdna/releases/tag/v1.0.4",
+  "title": {
+    "en": "Minimalist Communication Judgment System",
+    "zh": "极简沟通判断系统"
+  },
+  "summary": {
+    "en": "30 core judgments, 51 relationship edges, 5 conditional exceptions, and 7 throttle-brake closure pairs for high-stakes conversational crossroads. Free public non-commercial judgment asset (CC BY-NC-SA 4.0; copyright and commercial rights reserved exclusively to Zhang Ling).",
+    "zh": "30 条核心判断、51 条关系边、5 条条件例外与 7 组油门—刹车图闭包；面向高难度沟通分叉口的非商业免费公开判断资产（CC BY-NC-SA 4.0，著作权与商业版权归张零独有）。"
+  },
+  "highest_question": {
+    "en": "At consequential and difficult conversational crossroads, how do you stop unexamined automatic reactions from taking over—see your beliefs, the other person, and your real need clearly—and make a grounded choice while honoring hard boundaries and real-world limits?",
+    "zh": "在重要而困难的沟通分叉口，人如何不被未经审视的旧自动反应带走，重新看见信念、对象与需求，在守住边界与现实条件的前提下作出合适选择并持续修炼？"
+  },
+  "tags": [
+    "communication",
+    "minimalism",
+    "relationships",
+    "self-cultivation",
+    "personal-taste",
+    "bilingual"
+  ],
+  "editions": [
+    {
+      "lang": "en",
+      "filename": "minimalist-communication-system-1.0.4.en.kdna",
+      "url": "https://github.com/Atomspeak/atomspeak-kdna/releases/download/v1.0.4/minimalist-communication-system-1.0.4.en.kdna",
+      "sha256": "959b943ee8dcacf89ec2aa82a40c3145c79b085bdeb010c25f814ecdd4137f7e",
+      "size_bytes": 3547988
+    },
+    {
+      "lang": "zh-CN",
+      "filename": "minimalist-communication-system-1.0.4.zh-CN.kdna",
+      "url": "https://github.com/Atomspeak/atomspeak-kdna/releases/download/v1.0.4/minimalist-communication-system-1.0.4.zh-CN.kdna",
+      "sha256": "33d91b45d22977a6235db106edfad98d9899ec7462305f06c6b94c6b2a58878c",
+      "size_bytes": 3509712
+    }
+  ],
+  "verified_metrics": {
+    "container_version": "0.6.0",
+    "judgment_count": 30,
+    "max_closure_judgment_count": 4,
+    "max_catalog_ratio": 0.1333,
+    "closure_status": "clean",
+    "error_count": 0,
+    "system_warning_count": 0,
+    "craft_advisory_count": 0,
+    "cli_version": "0.47.7",
+    "verified_at": "2026-12-08T01:44:00Z"
+  }
+}

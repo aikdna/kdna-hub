@@ -1,0 +1,71 @@
+{
+  "schema_version": "kdna.hub.entry/1",
+  "owner": "aikdna",
+  "slug": "human-writing-system",
+  "asset_id": "asset:human-writing-system",
+  "version": "1.0.1",
+  "status": "active",
+  "release_state": "live",
+  "takedown_note": null,
+  "license": "Apache-2.0",
+  "category": "personal-taste",
+  "trust_tier": "benchmarked",
+  "author": {
+    "name": "AIKDNA Official Exemplars",
+    "github": "aikdna",
+    "url": "https://aikdna.com/en/explore/systems"
+  },
+  "repository_url": "https://github.com/aikdna/kdna-assets",
+  "release_url": "https://github.com/aikdna/kdna-assets/releases/tag/kdna-human-writing-system-1.0.1",
+  "title": {
+    "en": "The \"Human-Sounding Writing\" Judgment System",
+    "zh": "「活人感写作」判断系统"
+  },
+  "summary": {
+    "en": "22 writing craft and taste judgments that strip synthetic AI phrasing, buzzwords, and forced symmetry while enforcing register gates, zero fact fabrication, and zero false positives on clean prose.",
+    "zh": "22 条写作品味与边界判断：清掉机器套路、空洞黑话与机械排比，同时守住语域门禁、事实零编造与对干净好稿零误杀的硬底线。"
+  },
+  "highest_question": {
+    "en": "In an era of AI-assisted drafting and editing, how do you make prose read like an honest, thoughtful human—stripping synthetic formulas and buzzwords without fabricating facts, over-correcting into staccato slang, or harming clean human and formal documents?",
+    "zh": "在 AI 深度参与起草与润色的时代，如何把一篇文字改得像真人在认真说话——清掉机器套路与虚浮黑话，却绝不编造事实、绝不矫枉过正成碎句网红腔、更不误伤干净好稿与严肃文体？"
+  },
+  "tags": ["writing", "editorial-taste", "anti-slop", "register-gates", "bilingual", "benchmarked"],
+  "benchmark": {
+    "url": "https://aikdna.com/en/explore/systems",
+    "summary_en": "96-observation 4-arm blind benchmark: 45.8% bare model / 50.0% flat checklist -> 95.8% with .kdna selective closure, with -85.2% Step-3 context vs Arm D.",
+    "summary_zh": "96 次观察四臂盲评：裸模型 45.8% / 平铺清单 50.0% → 挂载 .kdna 闭合按需读取达 95.8%，且 Step-3 上下文较 Arm D 减少 85.2%。",
+    "observation_count": 96,
+    "cli_version": "0.45.2",
+    "integrity_checked": true
+  },
+  "editions": [
+    {
+      "lang": "en",
+      "filename": "kdna-human-writing-system-1.0.1.en.kdna",
+      "url": "https://dl.aikdna.com/exemplars/human-writing-system/1.0.1/kdna-human-writing-system-1.0.1.en.kdna",
+      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-human-writing-system-1.0.1/kdna-human-writing-system-1.0.1.en.kdna",
+      "sha256": "21d15c7fc7ab047609780c1e562597077f85c9afced7252b1973612887d0b72b",
+      "size_bytes": 2396578
+    },
+    {
+      "lang": "zh-CN",
+      "filename": "kdna-human-writing-system-1.0.1.zh-CN.kdna",
+      "url": "https://dl.aikdna.com/exemplars/human-writing-system/1.0.1/kdna-human-writing-system-1.0.1.zh-CN.kdna",
+      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-human-writing-system-1.0.1/kdna-human-writing-system-1.0.1.zh-CN.kdna",
+      "sha256": "6ef9948f399bfde2abafc52f2f18321ac6fe54fde0ee3286c70c32cd1e1724d7",
+      "size_bytes": 2410901
+    }
+  ],
+  "verified_metrics": {
+    "container_version": "0.6.0",
+    "judgment_count": 22,
+    "max_closure_judgment_count": 4,
+    "max_catalog_ratio": 0.1818,
+    "closure_status": "clean",
+    "error_count": 0,
+    "system_warning_count": 0,
+    "craft_advisory_count": 1,
+    "cli_version": "0.47.7",
+    "verified_at": "2026-12-08T00:00:00Z"
+  }
+}

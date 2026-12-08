@@ -1,0 +1,15 @@
+{
+  "name": "kdna-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public zero-secret GitOps submission registry, JSON Schema, and fail-closed verification harness for kdnahub.com (AIKDNA ecosystem).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/verify-registry.test.mjs",
+    "verify:live": "node scripts/verify-registry.mjs --live-only"
+  }
+}

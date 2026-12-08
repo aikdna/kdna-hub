@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdnahub.com/schema/registry-entry.schema.json",
+  "title": "KDNA Hub Registry Entry (v1)",
+  "description": "Schema for an open .kdna judgment asset submission in KDNA Hub. Enforces K22 non-endorsement boundaries, K05 dual-layer provenance for curated references, immutable HTTPS download coordinates, <= 16 MiB size cap, and day-1 compliance takedown fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "owner",
+    "slug",
+    "asset_id",
+    "version",
+    "status",
+    "release_state",
+    "takedown_note",
+    "license",
+    "category",
+    "trust_tier",
+    "author",
+    "repository_url",
+    "title",
+    "summary",
+    "tags",
+    "editions",
+    "verified_metrics"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "kdna.hub.entry/1"
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$",
+      "description": "Lowercase GitHub user or organization namespace owning the upstream asset."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 2,
+      "maxLength": 64,
+      "description": "URL-safe asset identifier unique within owner namespace."
+    },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^asset:[a-z0-9][a-z0-9._-]{1,80}$",
+      "description": "Exact asset_id declared inside the .kdna container manifest."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$",
+      "description": "Immutable semantic version matching the .kdna container metadata."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "unlisted", "revoked"],
+      "description": "Lifecycle and compliance state. 'unlisted' hides from index browsing; 'revoked' removes from active index and renders a takedown notice."
+    },
+    "release_state": {
+      "type": "string",
+      "enum": ["live", "staged"],
+      "description": "'live' means immutable public download URLs are provisioned; 'staged' means locally verified pending mirror publication."
+    },
+    "takedown_note": {
+      "type": ["string", "null"],
+      "maxLength": 500,
+      "description": "Mandatory reason when status is 'revoked' (DMCA, rights dispute, malware, or author withdrawal); null when active."
+    },
+    "license": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.-]+(?:\\s+(?:OR|AND|WITH)\\s+[A-Za-z0-9.-]+)*$",
+      "minLength": 2,
+      "maxLength": 64,
+      "description": "SPDX license identifier or expression (e.g. Apache-2.0, CC-BY-4.0, MIT)."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["personal-taste", "engineering-fde", "curated-reference"],
+      "description": "Peer taxonomy: personal-taste (individual choices, craft & taste), engineering-fde (team standards & FDE delivery), curated-reference (structured distillation of public works with K05 dual-layer provenance)."
+    },
+    "trust_tier": {
+      "type": "string",
+      "enum": ["official", "structure-verified", "benchmarked"],
+      "description": "K22 boundary: 'structure-verified' verifies container integrity and closure lint only—never official stance endorsement. 'benchmarked' requires an RL-09 integrity-checked evaluation suite."
+    },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "github"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "github": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://.+$"
+        }
+      }
+    },
+    "repository_url": {
+      "type": "string",
+      "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+      "description": "Author-owned public GitHub repository hosting source files and releases."
+    },
+    "release_url": {
+      "type": "string",
+      "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/(?:releases/tag/[^/\\s]+|commit/[0-9a-f]{40})$"
+    },
+    "title": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "zh": { "type": "string", "minLength": 2, "maxLength": 120 }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "zh": { "type": "string", "minLength": 10, "maxLength": 400 }
+      }
+    },
+    "highest_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "zh": { "type": "string", "minLength": 10, "maxLength": 300 }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,31}$"
+      }
+    },
+    "provenance_sources": {
+      "type": "array",
+      "description": "K05 dual-layer provenance: required when category is 'curated-reference' to separate original public materials from curator judgment.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "url", "attribution_role"],
+        "properties": {
+          "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+          "url": { "type": "string", "pattern": "^https://.+$" },
+          "attribution_role": {
+            "type": "string",
+            "enum": ["primary-public-source", "reference-standard", "empirical-dataset"]
+          }
+        }
+      }
+    },
+    "doi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version_doi", "record_url"],
+      "properties": {
+        "version_doi": { "type": "string", "pattern": "^10\\.[0-9]{4,9}/[-._;()/:A-Za-z0-9]+$" },
+        "concept_doi": { "type": "string", "pattern": "^10\\.[0-9]{4,9}/[-._;()/:A-Za-z0-9]+$" },
+        "record_url": { "type": "string", "pattern": "^https://.+$" }
+      }
+    },
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "summary_en", "summary_zh", "observation_count", "cli_version", "integrity_checked"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://.+$" },
+        "summary_en": { "type": "string", "minLength": 10, "maxLength": 320 },
+        "summary_zh": { "type": "string", "minLength": 10, "maxLength": 320 },
+        "observation_count": { "type": "integer", "minimum": 1 },
+        "cli_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "integrity_checked": { "const": true }
+      }
+    },
+    "editions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["lang", "filename", "url", "sha256", "size_bytes"],
+        "properties": {
+          "lang": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+          },
+          "filename": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._-]+\\.kdna$"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://(?:github\\.com|objects\\.githubusercontent\\.com|raw\\.githubusercontent\\.com|dl\\.aikdna\\.com)/.+$",
+            "description": "Strict HTTPS allowlist; immutable release tag, 40-char commit SHA, or versioned dl.aikdna.com coordinate only."
+          },
+          "github_fallback_url": {
+            "type": "string",
+            "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/download/[^/\\s]+/[a-zA-Z0-9._-]+\\.kdna$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 1024,
+            "maximum": 16777216,
+            "description": "Hard upper bound: 16 MiB (16,777,216 bytes)."
+          }
+        }
+      }
+    },
+    "verified_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "container_version",
+        "judgment_count",
+        "max_closure_judgment_count",
+        "max_catalog_ratio",
+        "closure_status",
+        "error_count",
+        "system_warning_count",
+        "craft_advisory_count",
+        "cli_version",
+        "verified_at"
+      ],
+      "properties": {
+        "container_version": { "const": "0.6.0" },
+        "judgment_count": { "type": "integer", "minimum": 1 },
+        "max_closure_judgment_count": { "type": "integer", "minimum": 1 },
+        "max_catalog_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "closure_status": { "const": "clean" },
+        "error_count": { "const": 0 },
+        "system_warning_count": { "const": 0 },
+        "craft_advisory_count": { "type": "integer", "minimum": 0 },
+        "cli_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "verified_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "revoked" } }
+      },
+      "then": {
+        "properties": {
+          "takedown_note": { "type": "string", "minLength": 8 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "category": { "const": "curated-reference" } }
+      },
+      "then": {
+        "required": ["provenance_sources"],
+        "properties": {
+          "provenance_sources": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "trust_tier": { "const": "benchmarked" } }
+      },
+      "then": {
+        "required": ["benchmark"]
+      }
+    }
+  ]
+}

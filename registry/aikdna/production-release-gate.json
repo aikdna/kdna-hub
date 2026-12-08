@@ -1,0 +1,63 @@
+{
+  "schema_version": "kdna.hub.entry/1",
+  "owner": "aikdna",
+  "slug": "production-release-gate",
+  "asset_id": "asset:production-release-gate",
+  "version": "1.0.0",
+  "status": "active",
+  "release_state": "live",
+  "takedown_note": null,
+  "license": "Apache-2.0",
+  "category": "engineering-fde",
+  "trust_tier": "official",
+  "author": {
+    "name": "AIKDNA Official Exemplars",
+    "github": "aikdna",
+    "url": "https://aikdna.com/en/explore/systems"
+  },
+  "repository_url": "https://github.com/aikdna/kdna-assets",
+  "release_url": "https://github.com/aikdna/kdna-assets/releases/tag/kdna-production-release-gate-1.0.0",
+  "title": {
+    "en": "Production Engineering & Release Gate Judgment System",
+    "zh": "生产工程与发布门禁判断系统"
+  },
+  "summary": {
+    "en": "12 production release judgments covering incident containment vs. refactor, fresh layer-matched evidence gates, cross-client parity, least-privilege secrets, and verified rollback readiness.",
+    "zh": "12 条生产工程与发布门禁判断：覆盖事故止血与结构重构取舍、同层新鲜实证门禁、多端行为一致与契约兼容、最小权限与可验证回滚就绪。"
+  },
+  "highest_question": {
+    "en": "When an engineering team balances incident pressure, release deadlines, cross-client parity, and security boundaries, how should it decide whether to stop the bleed or refactor, what evidence earns a fixed/ready sign-off, and when a release must be blocked or rolled back?",
+    "zh": "当工程团队在事故止血、发布排期、多端一致与安全红线之间承压时，应当如何取舍止血与重构、凭何种证据才能宣告“已修复/可发布”，以及何时必须拦停发布或立即回滚？"
+  },
+  "tags": ["release-gate", "incident-response", "rollback", "parity", "engineering", "bilingual"],
+  "editions": [
+    {
+      "lang": "en",
+      "filename": "kdna-production-release-gate-1.0.0.en.kdna",
+      "url": "https://dl.aikdna.com/exemplars/production-release-gate/1.0.0/kdna-production-release-gate-1.0.0.en.kdna",
+      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-production-release-gate-1.0.0/kdna-production-release-gate-1.0.0.en.kdna",
+      "sha256": "34b61759273d72a8277dcaed57e081917bc1aec2edb6c7f30e43d0d2991a0a33",
+      "size_bytes": 564115
+    },
+    {
+      "lang": "zh-CN",
+      "filename": "kdna-production-release-gate-1.0.0.zh-CN.kdna",
+      "url": "https://dl.aikdna.com/exemplars/production-release-gate/1.0.0/kdna-production-release-gate-1.0.0.zh-CN.kdna",
+      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-production-release-gate-1.0.0/kdna-production-release-gate-1.0.0.zh-CN.kdna",
+      "sha256": "a3d7f6b07bc608e6509208b0658960298477eb06576eb6b3c8e94bc453efb0af",
+      "size_bytes": 556005
+    }
+  ],
+  "verified_metrics": {
+    "container_version": "0.6.0",
+    "judgment_count": 12,
+    "max_closure_judgment_count": 3,
+    "max_catalog_ratio": 0.25,
+    "closure_status": "clean",
+    "error_count": 0,
+    "system_warning_count": 0,
+    "craft_advisory_count": 0,
+    "cli_version": "0.47.7",
+    "verified_at": "2026-12-08T00:00:00Z"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "kdna.hub.entry/1",
+  "owner": "aikdna",
+  "slug": "fde-enterprise-ai-delivery",
+  "asset_id": "asset:fde-enterprise-ai-delivery",
+  "version": "1.0.0",
+  "status": "active",
+  "release_state": "live",
+  "takedown_note": null,
+  "license": "Apache-2.0",
+  "category": "engineering-fde",
+  "trust_tier": "official",
+  "author": {
+    "name": "AIKDNA Official Exemplars",
+    "github": "aikdna",
+    "url": "https://aikdna.com/en/docs/fde-judgment-delivery"
+  },
+  "repository_url": "https://github.com/aikdna/kdna-assets",
+  "release_url": "https://github.com/aikdna/kdna-assets/releases/tag/kdna-fde-enterprise-ai-delivery-1.0.0",
+  "title": {
+    "en": "FDE Enterprise AI Delivery & Eval Judgment System",
+    "zh": "FDE 企业级 AI 交付与评测判断系统"
+  },
+  "summary": {
+    "en": "12 Forward-Deployed Engineering (FDE) delivery judgments governing workflow discovery, anti-premature automation, production failure evals, rollout stop-brakes, irreversible human escalation, and auditable client handoffs.",
+    "zh": "12 条前线部署工程师（FDE）企业级 AI 交付判断：覆盖业务发现定界、反过早自动化、生产失效评测、上线停手刹车、不可逆动作人工升级与可审计客户交接。"
+  },
+  "highest_question": {
+    "en": "When a forward-deployed AI engineering team faces ambiguous enterprise workflows, executive urgency, brittle benchmarks, and post-handoff decay, how should it decide what to automate, when to halt rollout, and how to leave behind an auditable system the client actually owns?",
+    "zh": "当驻场 AI 工程团队（FDE）面对模糊的企业业务流程、高管上线催促、脆弱的离线评测与交付后迅速衰减的风险时，应当如何决定哪些环节值得自动化、何时叫停上线，并交付一套客户真正能接管与审计的系统？"
+  },
+  "tags": ["fde", "enterprise-ai", "eval-gates", "stop-brakes", "handoff", "bilingual"],
+  "editions": [
+    {
+      "lang": "en",
+      "filename": "kdna-fde-enterprise-ai-delivery-1.0.0.en.kdna",
+      "url": "https://dl.aikdna.com/exemplars/fde-enterprise-ai-delivery/1.0.0/kdna-fde-enterprise-ai-delivery-1.0.0.en.kdna",
+      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-fde-enterprise-ai-delivery-1.0.0/kdna-fde-enterprise-ai-delivery-1.0.0.en.kdna",
+      "sha256": "842e17c3f3981353c89742b5d35acc8854da4bc8efaf722d324dcad372d8b8c4",
+      "size_bytes": 585649
+    },
+    {
+      "lang": "zh-CN",
+      "filename": "kdna-fde-enterprise-ai-delivery-1.0.0.zh-CN.kdna",
+      "url": "https://dl.aikdna.com/exemplars/fde-enterprise-ai-delivery/1.0.0/kdna-fde-enterprise-ai-delivery-1.0.0.zh-CN.kdna",
+      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-fde-enterprise-ai-delivery-1.0.0/kdna-fde-enterprise-ai-delivery-1.0.0.zh-CN.kdna",
+      "sha256": "7c9b77b33099aaccc562f7a2b3ed3a03721b54e3aa33173b92aa87a1f4b1d64e",
+      "size_bytes": 576008
+    }
+  ],
+  "verified_metrics": {
+    "container_version": "0.6.0",
+    "judgment_count": 12,
+    "max_closure_judgment_count": 3,
+    "max_catalog_ratio": 0.25,
+    "closure_status": "clean",
+    "error_count": 0,
+    "system_warning_count": 0,
+    "craft_advisory_count": 0,
+    "cli_version": "0.47.7",
+    "verified_at": "2026-12-08T00:00:00Z"
+  }
+}
