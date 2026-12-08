@@ -2,12 +2,82 @@
 
 Welcome! KDNA Hub indexes independently authored `.kdna` judgment assets via Pull Requests to this repository. Your `.kdna` binaries stay hosted in your own public GitHub repository — never commit binary `.kdna` files to `aikdna/kdna-hub`.
 
+## 3-Minute First Submission Walkthrough（3 分钟提交你的首个 `.kdna`）
+
+For FDE design partners and independent authors who already have a `.kdna` file (`Container 0.6.0`, `<= 16 MiB`) published on a GitHub Release tag:
+
+```bash
+# 1. Verify closure cleanliness + record exact SHA-256 and byte size (~30s)
+npx -y @aikdna/kdna-cli@0.47.7 lint your-asset-1.0.0.en.kdna --closure --allow-read --json
+shasum -a 256 your-asset-1.0.0.en.kdna && wc -c your-asset-1.0.0.en.kdna
+
+# 2. Add your minimal manifest at registry/<lowercase-github-owner>/<slug>.json (~90s)
+#    (copy the template below or from README.md) and test locally:
+npm test && node scripts/verify-registry.mjs --live-only -- registry/<owner>/<slug>.json
+
+# 3. Open a Pull Request to aikdna/kdna-hub (~60s)
+#    Read-only, zero-secret CI verifies schema, SHA-256, and closure lint in ~40 seconds!
+```
+
+<details>
+<summary>Minimal <code>registry/&lt;owner&gt;/&lt;slug&gt;.json</code> template (click to copy)</summary>
+
+```json
+{
+  "schema_version": "kdna.hub.entry/1",
+  "owner": "your-github-handle",
+  "slug": "fde-eval-gate",
+  "asset_id": "asset:fde-eval-gate",
+  "version": "1.0.0",
+  "status": "active",
+  "release_state": "live",
+  "takedown_note": null,
+  "license": "Apache-2.0",
+  "category": "engineering-fde",
+  "trust_tier": "structure-verified",
+  "author": { "name": "Your Name", "github": "your-github-handle" },
+  "repository_url": "https://github.com/your-github-handle/fde-eval-gate",
+  "release_url": "https://github.com/your-github-handle/fde-eval-gate/releases/tag/v1.0.0",
+  "title": { "en": "FDE Evaluation Gate", "zh": "FDE 评测门禁判断系统" },
+  "summary": {
+    "en": "Deployment stop-brakes, client handoff criteria, and failure-mode boundaries distilled from live enterprise rollouts.",
+    "zh": "从企业级一线交付提炼的上线停手刹车、客户交接标准与失效边界判断集合。"
+  },
+  "tags": ["fde", "eval-gates", "engineering"],
+  "editions": [
+    {
+      "lang": "en",
+      "filename": "fde-eval-gate-1.0.0.en.kdna",
+      "url": "https://github.com/your-github-handle/fde-eval-gate/releases/download/v1.0.0/fde-eval-gate-1.0.0.en.kdna",
+      "sha256": "<64-char-lowercase-sha256>",
+      "size_bytes": 128000
+    }
+  ],
+  "verified_metrics": {
+    "container_version": "0.6.0",
+    "judgment_count": 12,
+    "max_closure_judgment_count": 3,
+    "max_catalog_ratio": 0.25,
+    "closure_status": "clean",
+    "error_count": 0,
+    "system_warning_count": 0,
+    "craft_advisory_count": 0,
+    "cli_version": "0.47.7",
+    "verified_at": "2026-12-09T00:00:00Z"
+  }
+}
+```
+
+</details>
+
+---
+
 ## Prerequisites
 
 - Node.js `>= 22`
 - A public GitHub repository containing your immutable `.kdna` release (`Container 0.6.0`, `<= 16 MiB` per file)
 
-## Step-by-Step Submission Guide
+## Detailed Submission Guide
 
 ### 1. Publish an immutable release in your own GitHub repository
 
@@ -64,7 +134,7 @@ node scripts/verify-registry.mjs --live-only -- registry/<your-owner>/<your-slug
 
 ### 5. Open a Pull Request
 
-Open a PR adding `registry/<your-owner>/<your-slug>.json`. GitHub Actions will automatically run:
+Open a PR adding `registry/<your-owner>/<your-slug>.json`. GitHub Actions will automatically run (~40s):
 1. Unit & negative security tests (`node --test tests/verify-registry.test.mjs`)
 2. Fail-closed verification on your manifest (schema, HTTPS host allowlist, immutable URL, `<= 16 MiB` cap, SHA-256 match, and `@aikdna/kdna-cli@0.47.7` `validate` + `lint --closure`)
 
