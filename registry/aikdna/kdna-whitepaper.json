@@ -3,7 +3,7 @@
   "owner": "aikdna",
   "slug": "kdna-whitepaper",
   "asset_id": "asset:kdna-whitepaper",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "status": "active",
   "release_state": "live",
   "takedown_note": null,
@@ -16,53 +16,53 @@
     "url": "https://aikdna.com"
   },
   "repository_url": "https://github.com/aikdna/kdna-assets",
-  "release_url": "https://github.com/aikdna/kdna-assets/releases/tag/kdna-whitepaper-2.1.2",
+  "release_url": "https://github.com/aikdna/kdna-assets/releases/tag/kdna-whitepaper-2.2.0",
   "title": {
     "en": "AIKDNA Whitepaper",
     "zh": "AIKDNA白皮书"
   },
   "summary": {
-    "en": "The foundational 40-judgment bilingual whitepaper (v2.1.2 editorial clarity and readability refinement, 100% compatible with all original IDs) explaining why choices, taste, and judgment belong in a portable open file.",
-    "zh": "40 条判断的双语白皮书（2.1.2 表达与可读性精修，与全部原 ID 100% 兼容）：阐明在 Agent 时代为何需要承载选择、品味与判断的独立开放文件，覆盖品味表达、适用边界、持有主权、冲突刹车与本地安全。"
+    "en": "The foundational 44-judgment bilingual whitepaper (v2.2.0, 7 conflict brakes, 100% compatible with all 40 prior IDs) explaining why choices, taste, and judgment deserve a file of their own, how .kdna complements knowledge bases and memory, organizational handoff, and five universal Agent consumption principles.",
+    "zh": "44 条判断的双语白皮书（2.2.0，7 组冲突刹车，与原 40 条 ID 100% 兼容）：阐明选择、品味与判断为何值得专属开放文件，覆盖与知识库及记忆层的双层互补、议题与品味结构、组织前线交接、多 Agent 消费五原则、本地加密与前瞻演进。"
   },
   "highest_question": {
-    "en": "In the Agent era, why does AIKDNA choose to carry and develop a subject’s judgment system, and what boundaries of formation, holding, adoption, and security does that choice require?",
-    "zh": "在 Agent 时代，AIKDNA 为什么选择承载并发展主体的判断系统，这一选择需要怎样的形成、持有、采用与安全边界？"
+    "en": "As Agent execution grows abundant, why do human choices, taste, and judgment deserve a standalone open file, and what authoring, consumption, safety, and evolution boundaries do individuals and organizations need?",
+    "zh": "当 Agent 的执行力趋近无限，为什么人的选择、品味与判断值得一份独立开放文件？个人与组织又需要怎样的创作、消费、安全与演进边界？"
   },
   "tags": ["whitepaper", "philosophy", "judgment", "taste", "bilingual", "container-0-6-0"],
   "doi": {
-    "version_doi": "10.5281/zenodo.24942589",
+    "version_doi": "10.5281/zenodo.24942588",
     "concept_doi": "10.5281/zenodo.24942588",
-    "record_url": "https://zenodo.org/records/24942589"
+    "record_url": "https://doi.org/10.5281/zenodo.24942588"
   },
   "editions": [
     {
       "lang": "en",
-      "filename": "kdna-whitepaper-2.1.2.en.kdna",
-      "url": "https://dl.aikdna.com/whitepaper/2.1.2/kdna-whitepaper-2.1.2.en.kdna",
-      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-whitepaper-2.1.2/kdna-whitepaper-2.1.2.en.kdna",
-      "sha256": "f60aba4ca28ca625ed6435f3d1d362740ef02049a009fdbad8d9d336df1c8f25",
-      "size_bytes": 4462987
+      "filename": "kdna-whitepaper-2.2.0.en.kdna",
+      "url": "https://dl.aikdna.com/whitepaper/2.2.0/kdna-whitepaper-2.2.0.en.kdna",
+      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-whitepaper-2.2.0/kdna-whitepaper-2.2.0.en.kdna",
+      "sha256": "17e277c605223e3f90fd06a775d8f22fc4b7ce15da4ba94d2dce60d103f7f2dc",
+      "size_bytes": 5354792
     },
     {
       "lang": "zh-CN",
-      "filename": "kdna-whitepaper-2.1.2.zh-CN.kdna",
-      "url": "https://dl.aikdna.com/whitepaper/2.1.2/kdna-whitepaper-2.1.2.zh-CN.kdna",
-      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-whitepaper-2.1.2/kdna-whitepaper-2.1.2.zh-CN.kdna",
-      "sha256": "8ee1761a43b6a429aafdb8e717c554753982bc3129274d5b0b6514975ab64849",
-      "size_bytes": 4383820
+      "filename": "kdna-whitepaper-2.2.0.zh-CN.kdna",
+      "url": "https://dl.aikdna.com/whitepaper/2.2.0/kdna-whitepaper-2.2.0.zh-CN.kdna",
+      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-whitepaper-2.2.0/kdna-whitepaper-2.2.0.zh-CN.kdna",
+      "sha256": "2edd8a43814ad7f2f4ff139721812471b8fc8cf9d30d1035cc2c9e1dd7116abb",
+      "size_bytes": 5270315
     }
   ],
   "verified_metrics": {
     "container_version": "0.6.0",
-    "judgment_count": 40,
-    "max_closure_judgment_count": 8,
-    "max_catalog_ratio": 0.2,
+    "judgment_count": 44,
+    "max_closure_judgment_count": 9,
+    "max_catalog_ratio": 0.2045,
     "closure_status": "clean",
     "error_count": 0,
     "system_warning_count": 0,
     "craft_advisory_count": 0,
-    "cli_version": "0.47.7",
-    "verified_at": "2026-12-09T08:05:00Z"
+    "cli_version": "0.47.8",
+    "verified_at": "2026-12-13T12:30:00Z"
   }
 }
