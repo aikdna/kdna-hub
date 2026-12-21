@@ -1,0 +1,77 @@
+{
+  "schema_version": "kdna.hub.entry/1",
+  "owner": "aikdna",
+  "slug": "app-store-review-boundaries",
+  "asset_id": "asset:app-store-review-boundaries",
+  "version": "1.0.0",
+  "status": "active",
+  "release_state": "live",
+  "takedown_note": null,
+  "license": "Apache-2.0",
+  "category": "curated-reference",
+  "trust_tier": "official",
+  "author": {
+    "name": "Zhang Ling",
+    "github": "aikdna",
+    "url": "https://aikdna.com"
+  },
+  "repository_url": "https://github.com/aikdna/kdna-assets",
+  "release_url": "https://github.com/aikdna/kdna-assets/releases/tag/kdna-app-store-review-boundaries-1.0.0",
+  "title": {
+    "en": "iOS App Store Review & Privacy Boundaries",
+    "zh": "iOS App Store 过审与隐私合规判断"
+  },
+  "summary": {
+    "en": "16 iOS App Store review and privacy engineering judgments preventing rejections on Guideline 2.3.3 screenshots, Guideline 1.2 UGC moderation, unused Info.plist/linked framework symbols, StoreKit IAP disclosures, and metadata-to-binary parity.",
+    "zh": "16 条 iOS App Store 过审与隐私合规工程判断：直击 2.3.3 截图真实性、1.2 UGC 治理边界、无用权限与链接符号清理、StoreKit 内购披露及产物与商店页一致，并与确定性归档审计脚本分层配合。"
+  },
+  "highest_question": {
+    "en": "When preparing an iOS app binary and App Store listing for Apple Review, how should developers balance marketing clarity and rapid iteration against non-negotiable rules on accurate screenshots, unused permission symbols, IAP disclosures, privacy parity, and UGC safety?",
+    "zh": "准备 iOS 二进制安装包与 App Store 商店页提审时，怎样在营销清晰度、开发节奏与不可退让的真实截图、权限符号清理、内购透明披露、隐私一致及 UGC 安全底线之间拿准边界？"
+  },
+  "tags": [
+    "ios",
+    "app-store-review",
+    "privacy",
+    "storekit",
+    "iap",
+    "ugc",
+    "compliance",
+    "mobile"
+  ],
+  "provenance_sources": [
+    {
+      "title": "Apple App Review Guidelines",
+      "url": "https://developer.apple.com/app-store/review/guidelines/",
+      "attribution_role": "primary-public-source"
+    }
+  ],
+  "editions": [
+    {
+      "lang": "en",
+      "filename": "kdna-app-store-review-boundaries-1.0.0.en.kdna",
+      "url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-app-store-review-boundaries-1.0.0/kdna-app-store-review-boundaries-1.0.0.en.kdna",
+      "sha256": "7f8dbebe6c11e9e657f9ebc8c0a0575f08d5893e2d8051a0c8c492c819d4eab7",
+      "size_bytes": 873194
+    },
+    {
+      "lang": "zh-CN",
+      "filename": "kdna-app-store-review-boundaries-1.0.0.zh-CN.kdna",
+      "url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-app-store-review-boundaries-1.0.0/kdna-app-store-review-boundaries-1.0.0.zh-CN.kdna",
+      "sha256": "59696c9c011e42ee893e5b5a8ec8df8e17a7814af0d2d19ec4d7e563855ef1a1",
+      "size_bytes": 860522
+    }
+  ],
+  "verified_metrics": {
+    "container_version": "0.6.0",
+    "judgment_count": 16,
+    "max_closure_judgment_count": 3,
+    "max_catalog_ratio": 0.1875,
+    "closure_status": "clean",
+    "error_count": 0,
+    "system_warning_count": 0,
+    "craft_advisory_count": 0,
+    "cli_version": "0.47.12",
+    "verified_at": "2026-12-21T03:23:28Z"
+  }
+}
