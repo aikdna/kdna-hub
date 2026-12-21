@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   MAX_BYTES,
+  PINNED_CLI_PKG,
   downloadVerifiedBytes,
   validateArtifactUrl,
   validateEntryMetadata,
@@ -223,4 +224,36 @@ test("accepts honest non-commercial Creative Commons SPDX licenses such as CC-BY
   assert.equal(entry.trust_tier, "structure-verified");
   assert.equal(entry.benchmark, undefined);
   assert.deepEqual(validateEntryMetadata(entry, "registry/atomspeak/minimalist-communication-system.json"), []);
+});
+
+test("pins @aikdna/kdna-cli@0.47.12 and allows single-language (en OR zh) manifests with clean validation", () => {
+  assert.equal(PINNED_CLI_PKG, "@aikdna/kdna-cli@0.47.12");
+
+  const enOnly = loadGenesis("kdna-whitepaper");
+  enOnly.title = { en: "English Only Standard" };
+  enOnly.summary = { en: "A verified English-only judgment system with explicit conflict brakes." };
+  enOnly.highest_question = { en: "How should autonomous agents resolve conflicting goals?" };
+  enOnly.editions = [enOnly.editions.find((ed) => ed.lang === "en")];
+  assert.deepEqual(validateEntryMetadata(enOnly, "registry/aikdna/kdna-whitepaper.json"), []);
+
+  const zhOnly = loadGenesis("kdna-whitepaper");
+  zhOnly.title = { zh: "纯中文判断系统" };
+  zhOnly.summary = { zh: "面向多步自主工作、仅提供中文版本的判断资产与冲突刹车规范。" };
+  zhOnly.highest_question = { zh: "当两个同样正确的目标正面相撞时，应如何拍板取舍？" };
+  zhOnly.editions = [zhOnly.editions.find((ed) => ed.lang === "zh-CN")];
+  assert.deepEqual(validateEntryMetadata(zhOnly, "registry/aikdna/kdna-whitepaper.json"), []);
+
+  const emptyTitle = loadGenesis("kdna-whitepaper");
+  emptyTitle.title = {};
+  assert.ok(validateEntryMetadata(emptyTitle).some((e) => /title.*en.*zh/i.test(e)));
+
+  const zhEndorsement = loadGenesis("kdna-whitepaper");
+  zhEndorsement.title = { zh: "AIKDNA 官方认证标准" };
+  zhEndorsement.summary = { zh: "这是一个号称由官方认证背书的唯一正确答案判断系统。" };
+  zhEndorsement.editions = [zhEndorsement.editions.find((ed) => ed.lang === "zh-CN")];
+  assert.ok(validateEntryMetadata(zhEndorsement).some((e) => /Non-endorsement/i.test(e)));
+
+  const badLangKey = loadGenesis("kdna-whitepaper");
+  badLangKey.title = { fr: "Norme en français" };
+  assert.ok(validateEntryMetadata(badLangKey).some((e) => /unsupported language key/i.test(e)));
 });

@@ -45,8 +45,8 @@ jobs:
         with:
           node-version: '22.14.0'
 
-      - name: Install pinned @aikdna/kdna-cli@0.47.7
-        run: npm install --no-save --ignore-scripts @aikdna/kdna-cli@0.47.7
+      - name: Install pinned @aikdna/kdna-cli@0.47.12
+        run: npm install --no-save --ignore-scripts @aikdna/kdna-cli@0.47.12
 
       - name: Run unit & negative security tests
         run: node --test tests/verify-registry.test.mjs

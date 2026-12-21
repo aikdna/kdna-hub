@@ -3,7 +3,7 @@
   "owner": "aikdna",
   "slug": "kdna-whitepaper",
   "asset_id": "asset:kdna-whitepaper",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "status": "active",
   "release_state": "live",
   "takedown_note": null,
@@ -16,14 +16,14 @@
     "url": "https://aikdna.com"
   },
   "repository_url": "https://github.com/aikdna/kdna-assets",
-  "release_url": "https://github.com/aikdna/kdna-assets/releases/tag/kdna-whitepaper-2.2.0",
+  "release_url": "https://github.com/aikdna/kdna-assets/releases/tag/kdna-whitepaper-2.2.1",
   "title": {
     "en": "AIKDNA Whitepaper",
     "zh": "AIKDNA白皮书"
   },
   "summary": {
-    "en": "The foundational 44-judgment bilingual whitepaper (v2.2.0, 7 conflict brakes, 100% compatible with all 40 prior IDs) explaining why choices, taste, and judgment deserve a file of their own, how .kdna complements knowledge bases and memory, organizational handoff, and five universal Agent consumption principles.",
-    "zh": "44 条判断的双语白皮书（2.2.0，7 组冲突刹车，与原 40 条 ID 100% 兼容）：阐明选择、品味与判断为何值得专属开放文件，覆盖与知识库及记忆层的双层互补、议题与品味结构、组织前线交接、多 Agent 消费五原则、本地加密与前瞻演进。"
+    "en": "The foundational 44-judgment bilingual whitepaper (v2.2.1, 7 conflict brakes, 100% compatible with all 40 prior IDs) explaining why human choices, taste, and judgment deserve a forged open file for autonomous agents, complementing knowledge bases and factual memory with explicit boundaries, organizational handoff, and transparent kdna diff evolution.",
+    "zh": "44 条判断的双语白皮书（2.2.1，7 组冲突刹车，与原 40 条 ID 100% 兼容）：阐明自主干活时代为何需要把没有唯一标准答案的选择、品味与判断铸造为专属开放文件，与知识库及事实记忆分层互补，覆盖议题与品味结构、组织前线交接、多 Agent 消费五原则、本地加密与前瞻演进。"
   },
   "highest_question": {
     "en": "As Agent execution grows abundant, why do human choices, taste, and judgment deserve a standalone open file, and what authoring, consumption, safety, and evolution boundaries do individuals and organizations need?",
@@ -38,19 +38,19 @@
   "editions": [
     {
       "lang": "en",
-      "filename": "kdna-whitepaper-2.2.0.en.kdna",
-      "url": "https://dl.aikdna.com/whitepaper/2.2.0/kdna-whitepaper-2.2.0.en.kdna",
-      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-whitepaper-2.2.0/kdna-whitepaper-2.2.0.en.kdna",
-      "sha256": "17e277c605223e3f90fd06a775d8f22fc4b7ce15da4ba94d2dce60d103f7f2dc",
-      "size_bytes": 5354792
+      "filename": "kdna-whitepaper-2.2.1.en.kdna",
+      "url": "https://dl.aikdna.com/whitepaper/2.2.1/kdna-whitepaper-2.2.1.en.kdna",
+      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-whitepaper-2.2.1/kdna-whitepaper-2.2.1.en.kdna",
+      "sha256": "9c9ea5fd8228679e2ada5b19cad01a22f1d756d313582e0d27985da910c65ef3",
+      "size_bytes": 5440175
     },
     {
       "lang": "zh-CN",
-      "filename": "kdna-whitepaper-2.2.0.zh-CN.kdna",
-      "url": "https://dl.aikdna.com/whitepaper/2.2.0/kdna-whitepaper-2.2.0.zh-CN.kdna",
-      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-whitepaper-2.2.0/kdna-whitepaper-2.2.0.zh-CN.kdna",
-      "sha256": "2edd8a43814ad7f2f4ff139721812471b8fc8cf9d30d1035cc2c9e1dd7116abb",
-      "size_bytes": 5270315
+      "filename": "kdna-whitepaper-2.2.1.zh-CN.kdna",
+      "url": "https://dl.aikdna.com/whitepaper/2.2.1/kdna-whitepaper-2.2.1.zh-CN.kdna",
+      "github_fallback_url": "https://github.com/aikdna/kdna-assets/releases/download/kdna-whitepaper-2.2.1/kdna-whitepaper-2.2.1.zh-CN.kdna",
+      "sha256": "3173893dccceea709fcc646ccdb53431c3d706644056c92a102d2cdbaf7f552a",
+      "size_bytes": 5328835
     }
   ],
   "verified_metrics": {
@@ -62,7 +62,7 @@
     "error_count": 0,
     "system_warning_count": 0,
     "craft_advisory_count": 0,
-    "cli_version": "0.47.8",
-    "verified_at": "2026-12-13T12:30:00Z"
+    "cli_version": "0.47.11",
+    "verified_at": "2026-12-16T06:00:00Z"
   }
 }

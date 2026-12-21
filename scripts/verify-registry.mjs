@@ -22,11 +22,12 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+export const PINNED_CLI_PKG = "@aikdna/kdna-cli@0.47.12";
+
 export const MAX_BYTES = 16 * 1024 * 1024; // 16 MiB
 export const MIN_BYTES = 1024;
 export const FETCH_TIMEOUT_MS = 30_000;
 export const MAX_REDIRECTS = 3;
-export const PINNED_CLI_PKG = "@aikdna/kdna-cli@0.47.7";
 
 export const SUBMITTED_HOST_ALLOWLIST = new Set([
   "github.com",
@@ -204,20 +205,76 @@ export function validateEntryMetadata(entry, filePath = null) {
       errors.push(`trust_tier "benchmarked" requires benchmark.integrity_checked === true (benchmark integrity verification)`);
     }
   }
+  if (entry.benchmark !== undefined) {
+    if (!entry.benchmark || typeof entry.benchmark !== "object" || Array.isArray(entry.benchmark)) {
+      errors.push(`benchmark must be an object`);
+    } else {
+      const bmEn = typeof entry.benchmark.summary_en === "string" ? entry.benchmark.summary_en.trim() : "";
+      const bmZh = typeof entry.benchmark.summary_zh === "string" ? entry.benchmark.summary_zh.trim() : "";
+      if (entry.benchmark.summary_en !== undefined && (bmEn.length < 10 || bmEn.length > 320)) {
+        errors.push(`benchmark.summary_en must be 10..320 chars when provided`);
+      }
+      if (entry.benchmark.summary_zh !== undefined && (bmZh.length < 10 || bmZh.length > 320)) {
+        errors.push(`benchmark.summary_zh must be 10..320 chars when provided`);
+      }
+      if (!bmEn && !bmZh) {
+        errors.push(`benchmark requires at least one of summary_en or summary_zh`);
+      }
+    }
+  }
   if (!entry.author || !entry.author.name || !entry.author.github) {
     errors.push(`author.name and author.github are required`);
   }
   if (!/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(entry.repository_url || "")) {
     errors.push(`Invalid repository_url: ${entry.repository_url}`);
   }
-  for (const field of ["title", "summary"]) {
-    if (!entry[field] || !entry[field].en || !entry[field].zh) {
-      errors.push(`${field}.en and ${field}.zh are required`);
+  for (const [field, minLen, maxLen, optional] of [
+    ["title", 2, 120, false],
+    ["summary", 10, 400, false],
+    ["highest_question", 10, 500, true],
+  ]) {
+    const val = entry[field];
+    if (val === undefined) {
+      if (!optional) errors.push(`${field} requires at least one non-empty language ("en" or "zh")`);
+      continue;
+    }
+    if (!val || typeof val !== "object" || Array.isArray(val)) {
+      errors.push(`${field} must be an object with "en" and/or "zh"`);
+      continue;
+    }
+    for (const k of Object.keys(val)) {
+      if (k !== "en" && k !== "zh") {
+        errors.push(`${field} contains unsupported language key "${k}" (allowed: "en", "zh")`);
+      }
+    }
+    const enVal = val.en === undefined ? null : typeof val.en === "string" ? val.en.trim() : false;
+    const zhVal = val.zh === undefined ? null : typeof val.zh === "string" ? val.zh.trim() : false;
+    if (enVal === false || (typeof enVal === "string" && (enVal.length < minLen || enVal.length > maxLen))) {
+      errors.push(`${field}.en must be a string of ${minLen}..${maxLen} chars when provided`);
+    }
+    if (zhVal === false || (typeof zhVal === "string" && (zhVal.length < minLen || zhVal.length > maxLen))) {
+      errors.push(`${field}.zh must be a string of ${minLen}..${maxLen} chars when provided`);
+    }
+    const hasEn = typeof enVal === "string" && enVal.length >= minLen && enVal.length <= maxLen;
+    const hasZh = typeof zhVal === "string" && zhVal.length >= minLen && zhVal.length <= maxLen;
+    if (!hasEn && !hasZh) {
+      errors.push(`${field} requires at least one valid language ("en" or "zh")`);
     }
   }
-  // Non-endorsement and brand naming policy check on public text fields
-  const textBlob = `${entry.title?.en || ""} ${entry.summary?.en || ""}`;
-  if (/\bcertified by aikdna\b|\bofficially endorsed\b|\bKDNA ID\b/i.test(textBlob)) {
+  // Non-endorsement and brand naming policy check across all provided text fields (EN + ZH parity)
+  const textBlob = [
+    entry.title?.en,
+    entry.title?.zh,
+    entry.summary?.en,
+    entry.summary?.zh,
+    entry.highest_question?.en,
+    entry.highest_question?.zh,
+    entry.benchmark?.summary_en,
+    entry.benchmark?.summary_zh,
+  ]
+    .filter((s) => typeof s === "string" && s.length > 0)
+    .join(" ");
+  if (/\bcertified by aikdna\b|\bofficially endorsed\b|\bKDNA ID\b|AIKDNA\s*官方认证/i.test(textBlob)) {
     errors.push(`Non-endorsement / brand naming policy violation: prohibited endorsement or retired brand phrasing detected`);
   }
   if (!Array.isArray(entry.tags) || entry.tags.length < 1 || entry.tags.length > 8) {
@@ -267,6 +324,14 @@ export function validateEntryMetadata(entry, filePath = null) {
     }
     if (!Number.isInteger(vm.max_closure_judgment_count) || vm.max_closure_judgment_count < 1) {
       errors.push(`verified_metrics.max_closure_judgment_count must be positive integer`);
+    } else if (
+      Number.isInteger(vm.judgment_count) &&
+      vm.judgment_count >= 1 &&
+      vm.max_closure_judgment_count > vm.judgment_count
+    ) {
+      errors.push(
+        `verified_metrics.max_closure_judgment_count (${vm.max_closure_judgment_count}) exceeds judgment_count (${vm.judgment_count})`,
+      );
     }
     if (typeof vm.max_catalog_ratio !== "number" || vm.max_catalog_ratio < 0 || vm.max_catalog_ratio > 1) {
       errors.push(`verified_metrics.max_catalog_ratio must be number in [0, 1]`);
