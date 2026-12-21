@@ -7,12 +7,16 @@ Welcome! KDNA Hub indexes independently authored `.kdna` judgment assets via Pul
 For FDE design partners and independent authors who already have a `.kdna` file (`Container 0.6.0`, `<= 16 MiB`) published on a GitHub Release tag:
 
 ```bash
-# 1. Verify closure cleanliness + record exact SHA-256 and byte size (~30s)
-npx -y @aikdna/kdna-cli@0.47.7 lint your-asset-1.0.0.en.kdna --closure --allow-read --json
-shasum -a 256 your-asset-1.0.0.en.kdna && wc -c your-asset-1.0.0.en.kdna
+# 1. Generate a verified manifest automatically (~30s, single language en OR zh is sufficient)
+npx -y @aikdna/kdna-cli@0.47.12 hub-manifest your-asset-1.0.0.en.kdna \
+  --owner your-github-handle \
+  --slug fde-eval-gate \
+  --release-url https://github.com/your-github-handle/fde-eval-gate/releases/download/v1.0.0/your-asset-1.0.0.en.kdna \
+  --lang en \
+  --category engineering-fde \
+  --out registry/your-github-handle/fde-eval-gate.json
 
-# 2. Add your minimal manifest at registry/<lowercase-github-owner>/<slug>.json (~90s)
-#    (copy the template below or from README.md) and test locally:
+# 2. Verify locally against the registry test & live verifier (~15s):
 npm test && node scripts/verify-registry.mjs --live-only -- registry/<owner>/<slug>.json
 
 # 3. Open a Pull Request to aikdna/kdna-hub (~60s)
@@ -38,10 +42,9 @@ npm test && node scripts/verify-registry.mjs --live-only -- registry/<owner>/<sl
   "author": { "name": "Your Name", "github": "your-github-handle" },
   "repository_url": "https://github.com/your-github-handle/fde-eval-gate",
   "release_url": "https://github.com/your-github-handle/fde-eval-gate/releases/tag/v1.0.0",
-  "title": { "en": "FDE Evaluation Gate", "zh": "FDE 评测门禁判断系统" },
+  "title": { "en": "FDE Evaluation Gate" },
   "summary": {
-    "en": "Deployment stop-brakes, client handoff criteria, and failure-mode boundaries distilled from live enterprise rollouts.",
-    "zh": "从企业级一线交付提炼的上线停手刹车、客户交接标准与失效边界判断集合。"
+    "en": "Deployment stop-brakes, client handoff criteria, and failure-mode boundaries forged from live enterprise rollouts."
   },
   "tags": ["fde", "eval-gates", "engineering"],
   "editions": [
@@ -62,8 +65,8 @@ npm test && node scripts/verify-registry.mjs --live-only -- registry/<owner>/<sl
     "error_count": 0,
     "system_warning_count": 0,
     "craft_advisory_count": 0,
-    "cli_version": "0.47.7",
-    "verified_at": "2026-12-09T00:00:00Z"
+    "cli_version": "0.47.12",
+    "verified_at": "2026-12-20T00:00:00Z"
   }
 }
 ```
@@ -91,8 +94,8 @@ Upload your `.kdna` file(s) to a **versioned GitHub Release** (e.g. `v1.0.0`), o
 Verify each `.kdna` edition locally with the pinned CLI:
 
 ```bash
-npx -y @aikdna/kdna-cli@0.47.7 validate your-asset-1.0.0.en.kdna --json
-npx -y @aikdna/kdna-cli@0.47.7 lint your-asset-1.0.0.en.kdna --closure --allow-read --json
+npx -y @aikdna/kdna-cli@0.47.12 validate your-asset-1.0.0.en.kdna --json
+npx -y @aikdna/kdna-cli@0.47.12 lint your-asset-1.0.0.en.kdna --closure --allow-read --json
 ```
 
 Requirements to pass CI:
@@ -111,12 +114,13 @@ shasum -a 256 your-asset-1.0.0.en.kdna
 - `<github-owner>` **must be lowercase** (matching the `owner` field in JSON).
 - `<slug>` must be lowercase kebab-case (matching the `slug` field in JSON).
 - Conforms strictly to [`schema/registry-entry.schema.json`](./schema/registry-entry.schema.json).
+- **Single-language allowed**: provide at least one language (`en` OR `zh`) for `title` and `summary` matching your submitted edition(s); the second language is optional with automatic UI fallback on `kdnahub.com`.
 
 #### Choose one of the 3 peer categories
 
 1. `personal-taste` — Personal choices, writing voice, communication systems, aesthetic taste, or personal stop-boundaries.
 2. `engineering-fde` — Engineering redlines, code review, release gates, incident response, or Forward-Deployed Engineering playbooks.
-3. `curated-reference` — Structured distillations of public standards, books, or policies. **Must include `provenance_sources`** (dual-layer attribution clearly separating original public materials from curator judgment).
+3. `curated-reference` — Structured syntheses of public standards, books, or policies. **Must include `provenance_sources`** (dual-layer attribution clearly separating original public materials from curator judgment).
 
 #### Declare license and trust tier honestly
 
@@ -136,7 +140,7 @@ node scripts/verify-registry.mjs --live-only -- registry/<your-owner>/<your-slug
 
 Open a PR adding `registry/<your-owner>/<your-slug>.json`. GitHub Actions will automatically run (~40s):
 1. Unit & negative security tests (`node --test tests/verify-registry.test.mjs`)
-2. Fail-closed verification on your manifest (schema, HTTPS host allowlist, immutable URL, `<= 16 MiB` cap, SHA-256 match, and `@aikdna/kdna-cli@0.47.7` `validate` + `lint --closure`)
+2. Fail-closed verification on your manifest (schema, HTTPS host allowlist, immutable URL, `<= 16 MiB` cap, SHA-256 match, and `@aikdna/kdna-cli@0.47.12` `validate` + `lint --closure`)
 
 Once merged, your asset is published to `https://kdnahub.com`, `/index.json`, `/llms.txt`, and its `Structure Verified · KDNA Hub` SVG badge goes live.
 
